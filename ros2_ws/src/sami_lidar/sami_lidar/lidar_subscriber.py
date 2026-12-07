@@ -43,7 +43,7 @@ class LidarSubscriber(Node):     # use the functionality of node
                     #self.get_logger().info(f'LiDAR Distance:{distance[i]} Angle: {np.rad2deg(angle[i])}')
                     
         if count > 0:
-            self.get_logger().info(f'Do not proceed')
+            self.get_logger().info(f'Front Lidar: Do not proceed')
             #also now need to check if its a person or not
             stop_msg = Twist()
             #stop forward/back motion
@@ -52,24 +52,7 @@ class LidarSubscriber(Node):     # use the functionality of node
             stop_msg.angular.z = 0.0
             self.stop_dist_LiDAR_publisher.publish(stop_msg)
         elif count == 0:
-            self.get_logger().info(f'Proceed')
-        
-        # for i in range(len(distance)):
-        #     if np.deg2rad(-2) < angle[i] < np.deg2rad(2):
-        #         self.get_logger().info(f'Angle: {np.rad2deg(angle[i]):.2f}°, Distance: {distance[i]:.3f} m')
-
-
-        # self.get_logger().info(f'Total measurements: {len(distance)}')
-        # self.get_logger().info(f'Range min: {msg.range_min}')
-        # self.get_logger().info(f'Range max: {msg.range_max}')
-
-        # negative = distance[angle < 0]
-        # positive = distance[angle > 0]
-
-        # self.get_logger().info(
-        #     f'Negative valid: {np.sum(negative > 0)}/{len(negative)}, '
-        #     f'Positive valid: {np.sum(positive > 0)}/{len(positive)}')
-        # self.get_logger().info(f'Number of data points: {len(distance)})')
+            self.get_logger().info(f'Front LiDAR:  Safe to Proceed')
 
 def main(args=None):
     rclpy.init(args=args) #initializes ROS 2 
