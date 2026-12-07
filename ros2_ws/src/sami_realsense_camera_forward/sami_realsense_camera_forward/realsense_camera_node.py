@@ -10,6 +10,7 @@ from std_msgs.msg import Float32
 from std_msgs.msg import Bool
 from geometry_msgs.msg import Twist
 from . import person_identify
+from . import sidewalk_edge
 class RealSenseCameraNode(Node):
     def __init__(self):
         super().__init__('realsense_camera')
@@ -85,6 +86,12 @@ class RealSenseCameraNode(Node):
                 #move backwards
                 stop_p_msg.data = False
                 self.stop_person_publisher.publish(stop_p_msg)
+
+                #make sure we staay on the sidewalk identify edges of curbs
+                # colour_img = "queens sidewalk.png"
+                print("Colour image type:", type(colour_img))
+                print("Colour image shape:", getattr(colour_img, "shape", "No shape"))
+                edges = sidewalk_edge.edge_detect(colour_img)
                 
         except RuntimeError as e:
             self.get_logger().error(f'RealSense frame error: {e}')
