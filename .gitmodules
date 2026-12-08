@@ -1,0 +1,3 @@
+[submodule "ros2_ws/src/GNSS/swiftnav-ros2"]
+	path = ros2_ws/src/GNSS/swiftnav-ros2
+	url = https://github.com/swift-nav/swiftnav-ros2.git
