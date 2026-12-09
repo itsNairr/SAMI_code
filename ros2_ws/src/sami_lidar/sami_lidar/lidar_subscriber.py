@@ -43,7 +43,7 @@ class LidarSubscriber(Node):     # use the functionality of node
                     #self.get_logger().info(f'LiDAR Distance:{distance[i]} Angle: {np.rad2deg(angle[i])}')
                     
         if count > 0:
-            self.get_logger().info(f'Front Lidar: Do not proceed')
+            self.get_logger().info(f'Front LiDAR Do not proceed')
             #also now need to check if its a person or not
             stop_msg = Twist()
             #stop forward/back motion
