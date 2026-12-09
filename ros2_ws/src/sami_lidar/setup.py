@@ -25,6 +25,9 @@ setup(
     entry_points={
     'console_scripts': [
         'lidar_subscriber = sami_lidar.lidar_subscriber:main',
+        'lidar_subscriber2 = sami_lidar.lidar_subscriber2:main',
+        'lidar_subscriber_combined = sami_lidar.lidar_subscriber_combined:main',
+        
         ],
     },
 )
