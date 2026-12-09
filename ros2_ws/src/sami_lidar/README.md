@@ -17,18 +17,29 @@ source /opt/ros/humble/setup.bash
 colcon build --packages-select lms1xx sami_lidar --symlink-install
 ```
 
-## Window 1: LiDAR driver
+## Window 1: LiDAR 1 driver
 
 ```bash
 cd ~/capstone/ros2_ws
-source /opt/ros/humble/setup.bash
 source install/setup.bash
 ros2 run lms1xx lms1xx --ros-args -p host:=192.168.1.3 -p port:=2111
 ```
 
+## Window 2: LiDAR 2 driver
+
+```bash
+cd ~/capstone/ros2_ws
+source install/setup.bash
+ros2 run lms1xx lms1xx --ros-args \
+  -r __node:=lidar_2 \
+  -p host:=192.168.1.4 \
+  -p port:=2111 \
+  -r scan:=/scan_2
+  ```
+
 Leave this running. It publishes the `/scan` topic.
 
-## Window 2: Check the topic and run the subscriber
+## Window 3: Check the topic and run the subscriber
 
 ```bash
 cd ~/capstone/ros2_ws
@@ -43,9 +54,11 @@ received scan rate; press `Ctrl+C` after checking it. Then run:
 
 ```bash
 ros2 run sami_lidar lidar_subscriber
+ros2 run sami_lidar lidar_subscriber2
 ```
+Run the second command if running LiDAR 2 (rear)
 
-## Window 3: Visualize scans (optional)
+## Window 4: Visualize scans (optional)
 
 ```bash
 cd ~/capstone/ros2_ws
