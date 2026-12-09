@@ -70,6 +70,38 @@ rviz2
 In RViz, set the fixed frame to `laser_link` and add a **LaserScan** display
 using `/scan`.
 
+
+## Setting up ethernet connections (LiDAR 1 direct ethernet and LiDAR 2 dongle ethernet to USB)
+
+```bash
+sudo nmcli connection modify "Wired connection 1" \
+ipv4.method manual \
+ipv4.addresses 192.168.1.10/24 \
+ipv4.never-default yes
+
+sudo nmcli connection modify "Wired connection 2" \
+ipv4.method manual \
+ipv4.addresses 192.168.2.10/24 \
+ipv4.gateway "" \
+ipv4.dns "" \
+ipv4.never-default yes
+
+
+ip -br -4 addr
+
+```
+## If IP changed use these to "restart" the port
+
+```bash
+sudo nmcli connection down "Wired connection 1"
+sudo nmcli connection up "Wired connection 1"
+
+sudo nmcli connection down "Wired connection 2"
+sudo nmcli connection up "Wired connection 2"
+
+```
+If we end up getting a dongle with multiple ports then we can use that and change the LiDAR IP address back to the same subnet as LiDAR 1
+
 ## Quick commands
 
 ```bash
@@ -77,6 +109,8 @@ cd ~/capstone/ros2_ws/src/sami_lidar
 cd ~/capstone/ros2_ws/src/LiDAR/lms1xx/src
 ros2 topic echo /scan --once
 ```
+
+
 
 The first two commands open the SAMI LiDAR package and LMS1xx driver source
 directories. The last command prints one scan; run it from a terminal where
